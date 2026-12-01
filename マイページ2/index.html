@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>新卒採用マイページ | 株式会社アトリエリンク</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .completion-panel{display:flex;align-items:center;gap:12px;margin-top:18px;padding:15px;background:#f2f6f3;border-left:2px solid var(--green)}
+    .completion-mark{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#dce9df;color:var(--green);font-weight:700}
+    .completion-panel>div{flex:1}.completion-panel strong{font-size:12px}.completion-panel p{margin:2px 0 0;color:var(--muted);font-size:10px}.button.secondary{padding:8px 11px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:10px;white-space:nowrap}.button.secondary:hover{background:#f4f7f4}
+    .feedback-dialog{position:fixed;width:min(460px,calc(100% - 32px));padding:34px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);box-shadow:0 20px 70px #18291e30}.feedback-dialog::backdrop{background:#17251f80;backdrop-filter:blur(2px)}.feedback-dialog h2{margin:7px 0 8px;font-size:20px}.feedback-dialog>.muted{line-height:1.8}.dialog-x{position:absolute;top:12px;right:15px;border:0;background:none;color:var(--muted);font-size:23px;cursor:pointer}.dialog-detail{margin-top:20px;padding:14px 16px;background:#f3f6f3;border-left:2px solid var(--green)}.dialog-detail span,.dialog-id-group>span{display:block;color:var(--muted);font-size:10px}.dialog-detail pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 "Noto Sans JP",sans-serif;color:var(--ink)}.dialog-id-group{margin-top:20px;padding:15px;background:#f2f6f3}.dialog-id-group>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}.dialog-id-group code{font:700 19px "Playfair Display",serif;letter-spacing:.08em;color:var(--green-dark)}.dialog-id-group small{display:block;margin-top:8px;color:var(--muted);font-size:10px}.dialog-close{margin-top:22px;min-width:116px}.feedback-dialog[open]{animation:dialog-in .18s ease-out}@keyframes dialog-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){.completion-panel{align-items:flex-start;flex-wrap:wrap}.completion-panel .button{margin-left:40px}.feedback-dialog{padding:28px 22px}.dialog-id-group>div{align-items:flex-start;flex-direction:column}}
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="アトリエリンク 採用マイページ">
+      <span class="brand-mark" aria-hidden="true">∞</span><span class="brand-name">ATELIER LINK<small>新卒採用マイページ</small></span>
+    </a>
+    <span class="header-note"><i></i> RECRUITING 2027</span>
+  </header>
+
+  <main id="top">
+    <section id="login-view" class="login-layout">
+      <div class="intro">
+        <p class="eyebrow">CONNECT IDEAS, CREATE TOMORROW</p>
+        <h1>人とアイデアをつなぎ、<br>新しい景色をつくる。</h1>
+        <p class="intro-copy">株式会社アトリエリンク 新卒採用マイページへようこそ。<br>選考に関する手続きはこちらからご利用いただけます。</p>
+        <div class="intro-bottom"><span class="line"></span><span>株式会社アトリエリンク<br>まだない価値を、対話からデザインする。</span></div>
+        <div class="sun-art" aria-hidden="true"><span></span></div>
+      </div>
+      <section id="login-card" class="login-card" aria-labelledby="login-heading">
+        <div class="card-kicker">CANDIDATE PORTAL</div>
+        <h2 id="login-heading">マイページ ログイン</h2>
+        <p class="muted">ログインIDとパスワードを入力してください。</p>
+        <form id="login-form">
+          <label for="login-id">ログインID</label>
+          <input id="login-id" name="loginId" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="例：AL-12345678">
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="パスワードを入力">
+          <button class="button primary full" type="submit">ログイン <span aria-hidden="true">→</span></button>
+          <p id="login-message" class="form-message" role="status"></p>
+        </form>
+        <div class="register-prompt"><span>はじめてご利用の方はこちら</span><button id="show-register" class="register-cta" type="button"><span class="register-cta-label">新規登録</span><span class="register-cta-copy">アカウントを作成して選考手続きを始める</span><span class="register-cta-arrow" aria-hidden="true">→</span></button></div>
+      </section>
+      <section id="register-card" class="login-card hidden" aria-labelledby="register-heading">
+        <div class="card-kicker">CANDIDATE REGISTRATION</div>
+        <h2 id="register-heading">新規登録</h2>
+        <p class="muted">必要事項を入力してマイページを作成してください。</p>
+        <form id="register-form">
+          <label for="register-name">名前</label><input id="register-name" name="name" autocomplete="name" required placeholder="例：山田 花子">
+          <label for="register-university">大学名</label><input id="register-university" name="university" required placeholder="例：ノース大学">
+          <label for="register-graduation">卒業予定年</label><select id="register-graduation" name="graduationYear" required><option value="" disabled selected>選択してください</option><option>2027年</option><option>2028年</option><option>2029年</option><option>2030年</option><option>2031年</option></select>
+          <label for="register-password">パスワード</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8文字以上">
+          <label for="register-password-confirm">パスワード（確認）</label><input id="register-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="もう一度入力してください">
+          <button class="button primary full" type="submit">登録してIDを発行 <span aria-hidden="true">→</span></button>
+          <p class="form-message" role="status"></p>
+        </form>
+        <p class="demo-hint">登録済みの方は <button id="show-login" class="inline-link" type="button">ログインへ戻る</button></p>
+      </section>
+    </section>
+
+    <section id="portal-view" class="portal hidden" aria-labelledby="portal-heading">
+      <div class="portal-heading"><div><p class="eyebrow">CANDIDATE PORTAL / 2027</p><h1 id="portal-heading">マイページ</h1></div><button id="logout" class="text-button" type="button">ログアウト ↗</button></div>
+      <div class="welcome"><div><span class="welcome-label">WELCOME BACK</span><h2><span id="welcome-name">候補者</span>さん、お手続きをお進めください。</h2><p>ES提出と面接希望日時の登録ができます。</p></div><div class="welcome-id">ログインID <strong id="welcome-id"></strong></div></div>
+      <div class="portal-grid">
+        <section class="form-card" aria-labelledby="es-heading">
+          <div class="section-number">01 <span>ENTRY SHEET</span></div><h2 id="es-heading">エントリーシート提出</h2><p class="muted">あなたの経験や思いをお聞かせください。</p>
+          <form id="es-form">
+            <label for="strength">学生時代に力を入れたことを教えてください <span class="label-note">400字以内</span></label><textarea id="strength" name="strength" maxlength="400" rows="8" required placeholder="学生時代に力を入れて取り組んだことを入力してください"></textarea><div class="counter"><span id="char-count">0</span> / 400</div>
+            <button class="button primary" type="submit">ESを提出する <span aria-hidden="true">→</span></button><p class="form-message" role="status"></p>
+          </form>
+          <div id="es-complete" class="completion-panel hidden"><span class="completion-mark">✓</span><div><strong>ES提出済み</strong><p>エントリーシートの提出が完了しました。</p></div><button id="show-es" class="button secondary" type="button">提出内容を確認する</button></div>
+        </section>
+        <section class="form-card" aria-labelledby="interview-heading">
+          <div class="section-number">02 <span>INTERVIEW SCHEDULE</span></div><h2 id="interview-heading">面接日時の選択</h2><p class="muted">面接枠を1つ選択してください。</p>
+          <form id="interview-form">
+            <label for="interview-slot">面接日時</label><select id="interview-slot" name="slot" required><option value="" disabled selected>日時を選択してください</option></select>
+            <div class="schedule-note"><span>i</span><p>2月1日〜10日の平日、10:00・13:00・16:00から選べます。面接はオンラインで約45分を予定しています。</p></div>
+            <button class="button primary" type="submit">面接日時を決定する <span aria-hidden="true">→</span></button><p class="form-message" role="status"></p>
+          </form>
+          <div id="interview-complete" class="completion-panel hidden"><span class="completion-mark">✓</span><div><strong>面接日時決定済み</strong><p id="interview-summary"></p></div><button id="show-interview" class="button secondary" type="button">面接日時を確認する</button></div>
+        </section>
+      </div>
+      <footer class="portal-footer">© ATELIER LINK INC. <span>採用に関するお問い合わせ　recruit@atelierlink.example</span></footer>
+    </section>
+  </main>
+  <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="dialog-heading">
+    <button id="dialog-x" class="dialog-x" type="button" aria-label="閉じる">×</button>
+    <p class="card-kicker">ATELIER LINK RECRUITING</p>
+    <h2 id="dialog-heading">お知らせ</h2>
+    <p id="dialog-message" class="muted"></p>
+    <div id="dialog-detail" class="dialog-detail hidden"><span id="dialog-detail-label"></span><pre id="dialog-detail-text"></pre></div>
+    <div id="dialog-id-group" class="dialog-id-group hidden"><span>あなたのログインID</span><div><code id="dialog-id"></code><button id="copy-id" class="button secondary" type="button">IDをコピー</button></div><small id="copy-message" role="status">ログイン時に必要です。忘れずに控えてください。</small></div>
+    <button id="dialog-close" class="button primary dialog-close" type="button">閉じる</button>
+  </dialog>
+  <footer id="login-footer" class="site-footer">© ATELIER LINK INC. <span>採用に関するお問い合わせ　recruit@atelierlink.example</span></footer>
+</body>
+</html>
