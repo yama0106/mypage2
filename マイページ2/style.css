@@ -67,3 +67,43 @@ input:focus,textarea:focus,select:focus{border-color:#8296c2;box-shadow:0 0 0 3p
 .schedule-note{border-radius:3px;background:#eef0f5}
 .feedback-dialog{border-radius:4px}
 @media(max-width:680px){.sun-art{display:none}}
+.session-countdown{margin:8px 0 0;color:var(--green);font-size:11px;font-weight:600;text-align:right}
+.action-confirm-buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.action-confirm-dialog h2{margin:7px 0 8px;font-size:20px}.action-confirm-dialog .button{min-width:100px}
+
+/* Small screen layout */
+@media(max-width:680px){
+  .topbar{min-height:64px;height:auto;gap:12px;padding-top:10px;padding-bottom:10px}
+  .brand{min-width:0}
+  .brand-name{font-size:11px;letter-spacing:.07em}
+  .brand-name small{font-size:9px}
+  .header-note{flex:0 0 auto;font-size:8px;letter-spacing:.03em;white-space:nowrap}
+  .login-layout{gap:18px;padding-top:27px}
+  .intro h1{font-size:clamp(24px,7vw,29px);line-height:1.5;overflow-wrap:anywhere}
+  .intro-copy{line-height:1.9}
+  .login-card h2,.form-card h2{line-height:1.5;overflow-wrap:anywhere}
+  .portal-heading{align-items:flex-start;gap:10px}
+  .portal-heading .text-button{flex:0 0 auto;padding:8px 0}
+  .portal-heading h1{overflow-wrap:anywhere}
+  .welcome h2{line-height:1.65;overflow-wrap:anywhere}
+  .welcome-id{max-width:100%;overflow-wrap:anywhere}
+  .form-card label{line-height:1.7}
+  .form-card .button{max-width:100%;gap:12px;white-space:normal;text-align:left}
+  .completion-panel{gap:10px}
+  .completion-panel>div{min-width:0}
+  .completion-panel .button{margin-left:38px;max-width:calc(100% - 38px);white-space:normal;text-align:left}
+  .feedback-dialog{max-height:calc(100dvh - 32px);overflow:auto}
+  .dialog-detail pre{overflow-wrap:anywhere}
+  .site-footer,.portal-footer{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .topbar{padding-right:12px;padding-left:12px}
+  .brand{gap:7px}
+  .brand-mark{width:30px;height:30px;font-size:24px}
+  .brand-name{font-size:10px}
+  .brand-name small{font-size:8px;letter-spacing:0}
+  .header-note{font-size:7px}
+  .login-layout,.portal{padding-right:12px;padding-left:12px}
+  .login-card,.form-card{padding-right:16px;padding-left:16px}
+  .completion-panel .button{margin-left:0;max-width:100%}
+  .dialog-id-group{padding:12px}
+}

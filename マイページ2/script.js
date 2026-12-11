@@ -74,17 +74,30 @@
   const interviewSlot = $("#interview-slot");
   const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
   for (let day = 1; day <= 10; day++) {
-    const date = new Date(2027, 1, day);
+    const date = new Date(2027, 0, day);
     if (date.getDay() === 0 || date.getDay() === 6) continue;
     for (const time of ["10:00", "13:00", "16:00"]) {
-      const value = `2027-02-${String(day).padStart(2, "0")}T${time}`;
+      const value = `2027-01-${String(day).padStart(2, "0")}T${time}`;
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = `2027年2月${day}日（${weekdays[date.getDay()]}） ${time}`;
+      option.textContent = date.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric", weekday: "short" }) + " " + time;
       interviewSlot.append(option);
     }
   }
 
+  let esConfirmed = false;
+  let interviewConfirmed = false;
+  const confirmDialog = document.createElement("dialog");
+  confirmDialog.className = "feedback-dialog action-confirm-dialog";
+  confirmDialog.innerHTML = '<p class="card-kicker">確認</p><h2 id="action-confirm-title"></h2><p id="action-confirm-message" class="muted"></p><div class="action-confirm-buttons"><button id="action-cancel" class="button secondary" type="button">戻る</button><button id="action-accept" class="button primary" type="button">確定する</button></div>';
+  document.body.append(confirmDialog);
+  let confirmAction = null;
+  $("#action-cancel").addEventListener("click", () => confirmDialog.close());
+  $("#action-accept").addEventListener("click", () => {
+    confirmDialog.close();
+    if (confirmAction) confirmAction();
+    confirmAction = null;
+  });
   const esForm = $("#es-form");
   const interviewForm = $("#interview-form");
   const strength = $("#strength");
@@ -116,6 +129,7 @@
     }
   };
   const showPortal = () => {
+    lastActivity = Date.now();
     hydrateAccount();
     $("#login-view").classList.add("hidden");
     $("#login-footer").classList.add("hidden");
@@ -126,6 +140,39 @@
     $("#login-card").classList.toggle("hidden", card !== "login");
     $("#register-card").classList.toggle("hidden", card !== "register");
   };
+
+  let lastActivity = Date.now();
+  let timedOut = false;
+  const timeoutView = document.createElement("section");
+  timeoutView.className = "login-card hidden";
+  timeoutView.setAttribute("role", "alert");
+  timeoutView.innerHTML = '<div class="card-kicker">SESSION TIMEOUT</div><h2>タイムアウトしました</h2><p class="muted">もう一度ログインしてください</p><button class="button primary" type="button">ログイン画面に戻る</button>';
+  $("main").append(timeoutView);
+  timeoutView.querySelector("button").addEventListener("click", () => {
+    timeoutView.classList.add("hidden");
+    $("#login-view").classList.remove("hidden");
+    $("#login-footer").classList.remove("hidden");
+    switchCard("login");
+    timedOut = false;
+    lastActivity = Date.now();
+  });
+  ["pointerdown", "keydown", "input", "change", "touchstart"].forEach((type) => {
+    document.addEventListener(type, (event) => {
+      if (!currentUserId || $("#portal-view").classList.contains("hidden") || timedOut) return;
+      if (Date.now() - lastActivity >= 300000) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        timedOut = true;
+        currentUserId = null;
+        persist();
+        $("#portal-view").classList.add("hidden");
+        timeoutView.classList.remove("hidden");
+        window.scrollTo(0, 0);
+      } else {
+        lastActivity = Date.now();
+      }
+    }, true);
+  });
 
   $("#show-register").addEventListener("click", () => switchCard("register"));
   $("#show-login").addEventListener("click", () => switchCard("login"));
@@ -180,6 +227,14 @@
   strength.addEventListener("input", () => { $("#char-count").textContent = strength.value.length; });
   esForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!esConfirmed) {
+      $("#action-confirm-title").textContent = "ESを提出しますか？";
+      $("#action-confirm-message").textContent = "入力した内容を提出してよろしいですか？";
+      confirmAction = () => { esConfirmed = true; esForm.requestSubmit(); };
+      confirmDialog.showModal();
+      return;
+    }
+    esConfirmed = false;
     const user = account();
     if (!user) return;
     user.es = Object.fromEntries(new FormData(esForm).entries());
@@ -191,6 +246,14 @@
 
   interviewForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!interviewConfirmed) {
+      $("#action-confirm-title").textContent = "面接日程を確定しますか？";
+      $("#action-confirm-message").textContent = interviewSlot.selectedOptions[0]?.textContent || "選択した日程を確認してください。";
+      confirmAction = () => { interviewConfirmed = true; interviewForm.requestSubmit(); };
+      confirmDialog.showModal();
+      return;
+    }
+    interviewConfirmed = false;
     const user = account();
     if (!user) return;
     user.interview = { slot: interviewSlot.value };
